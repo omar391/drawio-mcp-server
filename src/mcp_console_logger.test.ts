@@ -44,7 +44,7 @@ describe("create_logger", () => {
   });
 
   it("debug method should call console.error with message and data", () => {
-    const logger = create_logger();
+    const logger = create_logger(true);
     const testMessage = "debug message";
     const testData = { debug: true };
 
@@ -58,7 +58,7 @@ describe("create_logger", () => {
   });
 
   it("should handle no additional data parameters", () => {
-    const logger = create_logger();
+    const logger = create_logger(true);
     const testMessage = "message without data";
 
     logger.log("warn", testMessage);
@@ -71,7 +71,7 @@ describe("create_logger", () => {
   });
 
   it("should handle multiple data parameters", () => {
-    const logger = create_logger();
+    const logger = create_logger(true);
     const testMessage = "message with multiple data";
     const data1 = { key1: "value1" };
     const data2 = { key2: "value2" };

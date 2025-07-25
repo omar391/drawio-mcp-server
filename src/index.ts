@@ -20,7 +20,8 @@ import { nanoid_id_generator } from "./nanoid_id_generator.js";
 import { create_logger } from "./mcp_console_logger.js";
 
 const PORT = 3333;
-const log = create_logger();
+const debugEnabled = process.argv.includes("--debug");
+const log = create_logger(debugEnabled);
 
 async function checkPortAvailable(port: number): Promise<boolean> {
   return new Promise((resolve) => {
