@@ -4,6 +4,12 @@
   "description": "Provides Draw.io services to MCP Clients",
   "type": "module",
   "main": "index.js",
+  "exports": {
+    ".": {
+      "import": "./index.js",
+      "require": "./index.js"
+    }
+  },
   "bin": {
     "drawio-mcp-server": "./build/index.js"
   },
